@@ -13,6 +13,7 @@ import {
   BookOpen,
   NotebookPen,
   Infinity,
+  Map,
 } from 'lucide-react'
 import useStore from '../store/useStore'
 import { API, fetcher, apiFetch } from '../lib/api'
@@ -36,6 +37,7 @@ const Badges = lazy(() => import('./Badges'))
 const WeeklyPlan = lazy(() => import('./WeeklyPlan'))
 const SpacedRepetition = lazy(() => import('./SpacedRepetition'))
 const FeynmanNotes = lazy(() => import('./FeynmanNotes'))
+const Roadmap = lazy(() => import('./Roadmap'))
 
 const SUB_TABS = {
   focus: [
@@ -43,8 +45,9 @@ const SUB_TABS = {
     { id: 'planner', label: 'Quêtes',    icon: CalendarDays }
   ],
   learn: [
-    { id: 'sr',      label: 'Flashcards', icon: BookOpen },
-    { id: 'feynman', label: 'Feynman',    icon: NotebookPen }
+    { id: 'sr',       label: 'Flashcards', icon: BookOpen },
+    { id: 'feynman',  label: 'Feynman',    icon: NotebookPen },
+    { id: 'roadmap',  label: 'Roadmap',    icon: Map }
   ],
   dashboard: [
     { id: 'week',    label: 'Progression',icon: Infinity },
@@ -386,6 +389,13 @@ export default function Arena() {
         <div className={activeTab === 'feynman' ? '' : 'hidden'}>
           <div className="max-w-lg mx-auto pt-4">
             <FeynmanNotes />
+          </div>
+        </div>
+
+        {/* ── Roadmap tab ───────────────────────────────────────────────────── */}
+        <div className={activeTab === 'roadmap' ? '' : 'hidden'}>
+          <div className="max-w-lg mx-auto pt-4">
+            <Roadmap />
           </div>
         </div>
 
